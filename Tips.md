@@ -76,5 +76,27 @@ dfs = func(start int) {
 
 ## BFS(幅優先探索)
 キューを使用します
+- キューに入れた時点で訪問予定を表す
 ```
+func getdist(start int) {
+	//BFS
+	for i := 1; i <= N; i++ {
+		Dist[i] = Inf
+	}
 
+	var q []int
+	q = append(q, start)
+	Dist[start] = 0
+
+	for len(q) != 0 {
+		pos := q[0]
+		q = q[1:]
+		for _, to := range G[pos] {
+			if Dist[to] == Inf {
+				Dist[to] = Dist[pos] + 1
+				q = append(q, to)
+			}
+		}
+	}
+}
+```
