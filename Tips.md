@@ -74,7 +74,7 @@ dfs = func(start int) {
 - [再帰関数を用いた全探索](https://qiita.com/e869120/items/25cb52ba47be0fd418d6#3-3-%E5%86%8D%E5%B8%B0%E9%96%A2%E6%95%B0%E3%82%92%E7%94%A8%E3%81%84%E3%81%9F%E5%85%A8%E6%8E%A2%E7%B4%A2) 
 - 条件つき数列を作る時
 
-## BFS(幅優先探索)
+## 4. BFS(幅優先探索)
 キューを使用します
 - キューに入れた時点で訪問予定を表す
 ```
@@ -100,3 +100,24 @@ func getdist(start int) {
 	}
 }
 ```
+
+## 5. ダイクストラ法
+## 12. 累積和
+予め数列の和を計算しておいて、区間計算を早くする。
+```
+func main() {
+        n := nextInt()
+        var slice []int
+        var c []int
+
+        c = append(c, 0)
+	for i := 1; i <= n; i++ {
+		tmp := nextInt()
+		slice = append(slice, tmp)
+		c = append(c, c[i-1]+tmp)
+
+	}
+```
+    
+
+
