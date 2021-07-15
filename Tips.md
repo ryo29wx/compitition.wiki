@@ -18,7 +18,46 @@ for _, v := range slice {
 ## 2. 二分探索
 
 ## 3. DFS(深さ優先探索)
-再帰関数を使って探索する。木構造で考えると、まず最初に一番深いところまで潜ってから一番深いnode郡に対して探索をする。
+再帰関数を使って探索する。木構造で考えると、まず最初に一番深いところまで潜ってから一番深いnodeに対して探索をする。
+### グラフの典型的な入力
+```
+var (
+	N       int
+	x       int
+	Seen    [200000]bool
+	Counter [200000]int
+	G       [200000][]int //vector<vector<int>>
+)
+
+func main() {
+	sc.Split(bufio.ScanWords)
+	N = nextInt()
+	Q := nextInt()
+	for i := 1; i <= N-1; i++ {
+		a := nextInt()
+		b := nextInt()
+		G[a] = append(G[a], b) //隣接nodeの情報を持つ
+		// G[b] = append(G[b], a) // 今回は子ノードしか探索できない有向グラフ
+	}
+```
+
+### DFS
+探索したかどうかをメモするSeen[]を作成しておく
+```
+func dfs(v int) {
+	Seen[v] = true
+	Counter[v] = Counter[v] + x
+	for _, nextV := range G[v] {
+		fmt.Printf("nextV is %v\n", nextV)
+		if Seen[nextV] == true {
+			continue
+		}
+		dfs(nextV)
+	}
+}
+```
+
+### 条件付きの数列を作る
 ```
 var arr [1 << 10]int //適当にでかい配列を作っておく
 var dfs func(start int)
