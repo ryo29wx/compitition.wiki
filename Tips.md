@@ -76,6 +76,8 @@ dfs = func(start int) {
 
 ## 4. BFS(幅優先探索)
 キューを使用します
+https://qiita.com/drken/items/996d80bcae64649a6580#%E8%BF%B7%E8%B7%AF%E3%81%AE%E6%9C%80%E7%9F%AD%E8%B7%AF
+
 - キューに入れた時点で訪問予定を表す
 ```
 func getdist(start int) {
