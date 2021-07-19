@@ -19,7 +19,7 @@ for _, v := range slice {
 
 ## 3. DFS(深さ優先探索)
 再帰関数を使って探索する。木構造で考えると、まず最初に一番深いところまで潜ってから一番深いnodeに対して探索をする。
-### グラフの典型的な入力
+### 3.1. グラフの典型的な入力
 ```
 var (
 	N       int
@@ -41,7 +41,7 @@ func main() {
 	}
 ```
 
-### DFS
+### 3.2. DFS
 探索したかどうかをメモするSeen[]を作成しておく
 ```
 func dfs(v int) {
@@ -57,7 +57,7 @@ func dfs(v int) {
 }
 ```
 
-### 条件付きの数列を作る
+### 3.3. 条件付きの数列を作る
 ```
 var arr [1 << 10]int //適当にでかい配列を作っておく
 var dfs func(start int)
@@ -76,8 +76,8 @@ dfs = func(start int) {
 
 ## 4. BFS(幅優先探索)
 キューを使用します
-https://qiita.com/drken/items/996d80bcae64649a6580#%E8%BF%B7%E8%B7%AF%E3%81%AE%E6%9C%80%E7%9F%AD%E8%B7%AF
-
+- https://qiita.com/drken/items/996d80bcae64649a6580
+- https://qiita.com/drken/items/6a95b57d2e374a3d3292#4-2-%E3%82%B0%E3%83%A9%E3%83%95%E4%B8%8A%E3%81%AE%E6%8E%A2%E7%B4%A2
 - キューに入れた時点で訪問予定を表す
 ```
 func getdist(start int) {
@@ -102,8 +102,19 @@ func getdist(start int) {
 	}
 }
 ```
+### 4.2. 使える問題
+- 最短経路を調べる問題
+上記
+- 連結成分の個数
+- 二部グラフ判定
+- トポロジカルソート
 
 ## 5. ダイクストラ法
+グラフの辺に重みがある場合の最短経路探索。
+BFSと同じ発想でpriorityQueueに積みます。
+- https://qiita.com/ageprocpp/items/cdf67e828e1b09316f6e#%E3%83%80%E3%82%A4%E3%82%AF%E3%82%B9%E3%83%88%E3%83%A9%E6%B3%95
+
+
 ## 12. 累積和
 予め数列の和を計算しておいて、区間計算を早くする。
 ```
