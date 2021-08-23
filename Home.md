@@ -12,6 +12,18 @@ import (
 
 var sc = bufio.NewScanner(os.Stdin)
 
+var (
+	// グラフ探索用
+	// G          [110][]int
+	// Visited    [110]bool
+	// FirstOrder [110]int
+	// LastOrder  [110]int
+	// 動的計画法用
+	dp     []int
+	// 二分探索
+	S []int
+)
+
 func main() {
 //なんかかく
 }
@@ -89,9 +101,59 @@ func chmax(a *int, b int) bool {
 
 // 最小化問題
 func chmin(a *int, b int) bool {
-	if *a > b {
+　　　　　　　　　　　　　　　　　if *a > b {
 		*a = b
 		return true
 	}
 	return false
+}
+
+// 最大公約数 (a,b の最大公約数)
+func gcd(a, b int) int {
+	if b == 0 {
+		return a
+	} else {
+		return gcd(b, a%b)
+	}
+}
+
+// 二分探索
+func binarySearch(key int) int {
+	left := -1 
+	right := len(S)
+	for right-left > 1 {
+		mid := left + (right-left)/2
+
+		if isOK(mid, key) {
+			right = mid
+		} else {
+			left = mid
+		}
+	}
+	return right
+}
+
+func isOK(index, key int) bool {
+	if S[index] >= key {
+		return true
+	} else {
+		return false
+	}
+}
+
+// 深さ優先探索
+func dfs(v int, firstPtr *int) {
+	*firstPtr++
+	FirstOrder[v] = *firstPtr
+
+	Visited[v] = true
+	for _, nextV := range G[v] {
+		if Visited[nextV] == true {
+			continue
+		}
+		dfs(nextV, firstPtr)
+	}
+	// fmt.Printf("%v ", v)
+	*firstPtr++
+	LastOrder[v] = *firstPtr
 }
