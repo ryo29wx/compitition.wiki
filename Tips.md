@@ -75,15 +75,45 @@ func dfs(v int, order ) {
 
 ### 3.4. トポロジカルソート
 ```
-var arr [1 << 10]int //適当にでかい配列を作っておく
-var dfs func(start int)
-dfs = func(start int) {
-  if start >= n {
-    return
-  }
-  for i:=0; i<n; i++{
-    arr[start] = i
-    dfs(start+1)
+var (
+	N  int
+	seen [10]bool
+	order []int
+	G  [10][]int
+)
+
+func main() {
+	sc.Split(bufio.ScanWords)
+	N = nextInt()
+	M := nextInt()
+	for i := 1; i <= M; i++ {
+		a := nextInt()
+		b := nextInt()
+		G[a] = append(G[a], b) //隣接nodeの情報を持つ
+		// G[b] = append(G[b], a) // 今回は子ノードしか探索できない有向グラフ
+	}
+
+	for v:=0;v<N;v++ {
+		if seen[v] {
+			continue
+		}
+		rec(v)
+	}
+
+	fmt.Println(order)
+
+}
+
+func rec(v int ) {
+	seen[v] = true
+	for _, next := range G[v] {
+	        if seen[next] {
+			continue
+		}
+		rec(next)
+	}
+	order = append(order, v)
+	
 }
 ```
 
