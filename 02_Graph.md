@@ -33,3 +33,30 @@ func dfs(G *[][]int, visited *[]int, v int) {
     }
 }
 ```
+
+## BFS
+```
+    dist := make([]int, n)
+    var que []int
+
+    // 初期条件 (頂点 0 を初期ノードとする)
+    dist[0] = 0;
+    que = append(que, 0) // 0 を橙色頂点にする
+
+    // BFS 開始 (キューが空になるまで探索を行う)
+    for len(que) == 0 {
+        v := que[0] 
+        que = que[1:] // キューから先頭頂点を取り出す
+
+        // v から辿れる頂点をすべて調べる
+        for _, nv := range G[v] {
+            if dist[nv] != -1 {
+                 continue // すでに発見済みの頂点は探索しない
+            }
+
+            // 新たな白色頂点 nv について距離情報を更新してキューに追加する
+            dist[nv] = dist[v] + 1
+            que = append(que, nv)
+        }
+    }
+```
