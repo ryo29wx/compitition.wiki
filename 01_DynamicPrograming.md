@@ -1,3 +1,25 @@
+# Template
+```
+// 最大化問題
+// 戻り値のboolは使わなくて良い
+func chmax(a *int, b int) bool {
+	if *a < b {
+		*a = b
+		return true
+	}
+	return false
+}
+
+// 最小化問題
+func chmin(a *int, b int) bool {
+　　　　　　　　　　　　　　　　　if *a > b {
+		*a = b
+		return true
+	}
+	return false
+
+```
+
 ## Explanatory Article
 - [動的計画法超入門](https://qiita.com/drken/items/dc53c683d6de8aeacf5a)
 - 
