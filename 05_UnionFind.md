@@ -57,3 +57,5 @@ func (u UnionFind) same(x, y int) bool {
 	return u.findRoot(x) == u.findRoot(y)
 }
 ```
+
+クラスカル法で使います
