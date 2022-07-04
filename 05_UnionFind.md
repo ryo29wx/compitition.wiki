@@ -6,9 +6,9 @@ UnionFindは互いに素な集合を管理するために木で実現したデ�
 
 
 ### Goでの実装
-parはparentの意味で、親を持っておく。
 ```
 type UnionFind struct {
+　　　　　　　　　　　　　　　　// par[i]:データiが属する木の親の番号。i == par[i]のとき、データiは木の根ノードである
 	par  []int
 	rank []int
 }
@@ -19,6 +19,7 @@ func NewUnionFind(n int) *UnionFind {
 	unionFind.rank = make([]int, n)
 
 	for i := range unionFind.par {
+                // とりあえずデータiはグループiに属するとして初期化。(全ての値が別の集合)
 		unionFind.par[i] = i
 		unionFind.rank[i] = 0
 	}
